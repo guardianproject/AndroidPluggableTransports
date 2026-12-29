@@ -83,7 +83,7 @@ public class SnowflakeTransport implements Transport {
     @Override
     public Connection connect(final String addr) {
 
-        //let's start the transport in it's own thread
+        //let's start the transport in its own thread
         exec(new Runnable() { public void run () { Goptbundle.load(mPtStateDir); } });
         exec(new Runnable() { public void run () {
 

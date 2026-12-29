@@ -60,7 +60,7 @@ public class SampleClientActivity extends Activity {
                     ((TextView) findViewById(R.id.response)).setText(log);
                 }
                 else
-                    ((TextView)findViewById(R.id.response)).setText("An error occured");
+                    ((TextView)findViewById(R.id.response)).setText("An error occurred");
             }
         }.execute();
     }
