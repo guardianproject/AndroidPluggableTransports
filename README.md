@@ -18,7 +18,7 @@ Here is a basic example of how to use the Dispatcher, to retrieve a Transport in
                 setSocksProxy (conn.getLocalAddress(), conn.getLocalPort());
         }
   
-Each transport will like need specific configuration values in order to connect to the remote bridge or other resources. These values can shared through the bridge address argument, as well as the open-ended key/value options.
+Each transport will likely need specific configuration values in order to connect to the remote bridge or other resources. These values can be shared through the bridge address argument, as well as the open-ended key/value options.
 
 	Properties options = new Properties();
         String bridgeAddress = "https://meek.actualdomain.com";
@@ -26,7 +26,7 @@ Each transport will like need specific configuration values in order to connect 
         options.put(MeekTransport.OPTION_KEY,"18800CFE9F483596DDA6264C4D7DF7331E1E39CE");
         init("meek", bridgeAddress, options);
 
-In some cases, the Connection instance returned can be used to setup a general purpose SOCKS proxy. In other cases, you will have to use the read() and write() methods of the Connection instance to transmit data over the transport.
+In some cases, the Connection instance returned can be used to set up a general purpose SOCKS proxy. In other cases, you will have to use the read() and write() methods of the Connection instance to transmit data over the transport.
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         baos.write("GET https://somewebsite.org/TheProject.html HTTP/1.0".getBytes());
@@ -36,9 +36,9 @@ In some cases, the Connection instance returned can be used to setup a general p
         int read = conn.read(buffer,0,buffer.length);
         String response = new String(buffer);
 
-The core library is the 'APTDispatchLibrary', but you also need to include a specific library for the transports you wish to bundle and utilize in your app. For instance 'APTDispatchLibrary-MeekObfs4-Full' would include the obfs4proxy library for x86 and arm devices in both 32 and 64-bit. Alternatively, you can just include ''APTDispatchLibrary-MeekObfs4-ARM' for a smaller 'armeabi' only build, reducing the size from 9MB to 2MB.
+The core library is the 'APTDispatchLibrary', but you also need to include a specific library for the transports you wish to bundle and utilize in your app. For instance 'APTDispatchLibrary-MeekObfs4-Full' would include the obfs4proxy library for x86 and arm devices in both 32 and 64-bit. Alternatively, you can just include 'APTDispatchLibrary-MeekObfs4-ARM' for a smaller 'armeabi' only build, reducing the size from 9MB to 2MB.
 
-This project also demonstrates how to implement and register new Transport types, through the 'APTDispatchLibrary-SampleTransport' project. A Pluggable Transport can be implemented entirely in Java, or utilize any other language supported by the Android SDK or NDK. Transport register by making this simple call
+This project also demonstrates how to implement and register new Transport types, through the 'APTDispatchLibrary-SampleTransport' project. A Pluggable Transport can be implemented entirely in Java, or utilize any other language supported by the Android SDK or NDK. Transports register by making this simple call
 
     {
         Dispatcher.get().register("sample",getClass());

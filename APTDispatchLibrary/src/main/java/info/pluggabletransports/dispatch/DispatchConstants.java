@@ -75,7 +75,7 @@ public interface DispatchConstants {
      */
     public final static String ACTION_START = "info.pluggabletransports.aptds.intent.action.START";
     /**
-     * {@link Intent} send by Orbot with {@code ON/OFF/STARTING/STOPPING} status
+     * {@link Intent} sent by Orbot with {@code ON/OFF/STARTING/STOPPING} status
      */
     public final static String ACTION_STATUS = "info.pluggabletransports.aptds.intent.action.STATUS";
     /**
